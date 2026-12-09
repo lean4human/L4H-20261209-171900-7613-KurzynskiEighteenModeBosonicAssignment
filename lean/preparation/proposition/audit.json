@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Each pair has distinct endpoints in the inclusive interval from one through nine.",
+      "clause": "modes",
+      "conclusion": "The Lean finset and the frozen display list exactly the eighteen labels shown in Fig. 1.",
+      "definitions": "The two entries of a label denote the two contexts to which its mode belongs.",
+      "dependencies": "Figure 1 lists the labels and Eqs. (6)–(14) independently give their context memberships.",
+      "hypotheses": "The modes belong to the fixed Kochen–Specker configuration in single-particle dimension four.",
+      "nonvacuity": "The set has eighteen elements and each element belongs to two of the tested contexts.",
+      "quantifiers": "The configuration fixes a single finite set with eighteen distinct mode labels.",
+      "scope_and_credit": "Kurzyński uses the prior Kochen–Specker configuration and cites the construction in Fig. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inclusive interval includes endpoint contexts 1 and 9 and the seven interior contexts.",
+      "clause": "contexts",
+      "conclusion": "The nine endpoint filters reproduce the membership lists of contexts C1 through C9.",
+      "definitions": "The finset filter selects a mode when either entry of its label equals the context index.",
+      "dependencies": "The label convention on p. 2 and the lists in Eqs. (6)–(14) fix the nine filters.",
+      "hypotheses": "The membership predicate is applied to the listed modes of the fixed eighteen-mode configuration.",
+      "nonvacuity": "Each of the nine filters selects exactly four modes as in the paper’s measurement contexts.",
+      "quantifiers": "The universal binder ranges over every context index from one through nine inclusive.",
+      "scope_and_credit": "The filtered sets model the contexts of the original configuration presented by Kurzyński.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero occupation is allowed, and each occupation in an assignment is at most N by nonnegativity of its context sum.",
+      "clause": "occupation",
+      "conclusion": "Restriction to E and extension by zero outside E preserve existence of functions satisfying the sums.",
+      "definitions": "Natural values represent nonnegative integers. Only the values on the eighteen pairs enter the formulas.",
+      "dependencies": "The function type and context filter implement the source definition of context-independent occupation.",
+      "hypotheses": "A mode shared by two contexts has one occupation, as required by the assumption in the abstract.",
+      "nonvacuity": "Each pair occurs in two contexts and both sums evaluate the same function on that pair.",
+      "quantifiers": "A single occupation function supplies values to every context for a given assignment.",
+      "scope_and_credit": "The source model uses natural-valued bosonic occupations as defined immediately before Eq. (1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum is defined for every natural count. The strict lower bound is part of the final target.",
+      "clause": "conservation",
+      "conclusion": "The equation is the bosonic part of Eq. (1), instantiated for each of the nine contexts.",
+      "definitions": "The sum adds the four natural-valued occupations of the context selected by the filter.",
+      "dependencies": "Equation (1) supplies the equality and the memberships come from the labels in Fig. 1 and Eqs. (6)–(14).",
+      "hypotheses": "Particle-number conservation requires the same total for every complete measurement context.",
+      "nonvacuity": "Each conservation equation has four concrete terms whose values are determined by the proposed assignment.",
+      "quantifiers": "The context sum must equal the fixed count for every one of the nine contexts.",
+      "scope_and_credit": "Kurzyński gives the common particle-number constraint as Eq. (1) of the fixed preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold excludes two and admits three. The paper gives a two-boson assignment using Fig. 2.",
+      "clause": "obstruction",
+      "conclusion": "There is a natural particle count above two at which the nine conservation equations admit no simultaneous occupation assignment.",
+      "definitions": "IsAssignment refers to the nine context sums in the fixed eighteen-mode configuration.",
+      "dependencies": "The target depends on the mode finset and IsAssignment. The later parity result supplies a witness at three.",
+      "hypotheses": "The inequality 2 < n matches the strictly greater than two threshold in the question after Eq. (27).",
+      "nonvacuity": "The admissible counts start at three and the obstruction tests real simultaneous constraints on eighteen modes.",
+      "quantifiers": "The outer existential chooses a natural count. The inner negated existential excludes every shared assignment at that count.",
+      "scope_and_credit": "Kurzyński posed the existential question on p. 4. The pinned TrureTuring declaration provides the later parity classification.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ab537dc30010d8521a76cebacf4aecea3d0b72280b83ab7926a261ae2bb09983",
+  "repository": "lean4human/L4H-20261209-171900-7613-KurzynskiEighteenModeBosonicAssignment",
+  "reviewer_operation": "site-review-80NBwzMkuBJQ6hXd42GCXl-bQ6J8zK91-XJsmel1ZWc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement covers the complete p. 4 existential question. The eighteen labels and nine memberships agree with Fig. 1 and Eqs. (6)–(14). The abstract and Eq. (1) supply context-independent natural occupations and the common count. Restriction to the displayed set and extension by zero preserve existence of assignments for each count, so the Lean negated existential has the same meaning. The Conclusions on pp. 4–5 also discuss the wider state-independent contextuality question.",
+  "source_digest": "bf6c8db70293746dd96ef407658087054306e4c83a5c747f82821a4994b89226",
+  "target_id": "proposition"
+}

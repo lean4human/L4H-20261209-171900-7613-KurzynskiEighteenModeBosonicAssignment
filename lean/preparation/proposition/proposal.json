@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In the eighteen-mode Kochen–Specker configuration, label each mode by the two contexts to which it belongs. The set of mode labels is\n\n$$\n\\begin{aligned}\nE=\\{& (1,2),(1,6),(1,7),(1,8),(2,3),(2,8),\\\\\n     & (2,9),(3,4),(3,7),(3,9),(4,5),(4,7),\\\\\n     & (4,8),(5,6),(5,8),(5,9),(6,7),(6,9)\\}.\n\\end{aligned}\n$$",
+      "id": "modes",
+      "lean_fragment": "def KurzynskiEighteenMode.modes : Finset (ℕ × ℕ) :=\n  {(1, 2), (1, 6), (1, 7), (1, 8), (2, 3), (2, 8), (2, 9), (3, 4), (3, 7),\n    (3, 9), (4, 5), (4, 7), (4, 8), (5, 6), (5, 8), (5, 9), (6, 7), (6, 9)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $i$ from $1$ to $9$, the modes in context $i$ form the set $C_i=\\{(a,b)\\in E : a=i \\text{ or } b=i\\}$.",
+      "id": "contexts",
+      "lean_fragment": "∀ i ∈ Finset.Icc 1 9,\n    ∑ p ∈ KurzynskiEighteenMode.modes.filter (fun p => p.1 = i ∨ p.2 = i), occupation p = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each mode is assigned one nonnegative integer occupation shared by both contexts containing it.",
+      "id": "occupation",
+      "lean_fragment": "def KurzynskiEighteenMode.IsAssignment (n : ℕ) (occupation : ℕ × ℕ → ℕ) : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each of the nine contexts must have total occupation $N$.",
+      "id": "conservation",
+      "lean_fragment": "∑ p ∈ KurzynskiEighteenMode.modes.filter (fun p => p.1 = i ∨ p.2 = i), occupation p = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is there a natural number $N>2$ for which no function $v:E\\to\\mathbb{Z}_{\\ge 0}$ satisfies $\\sum_{p\\in C_i}v(p)=N$ for every $i\\in\\{1,\\ldots,9\\}$?",
+      "id": "obstruction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ n : ℕ, 2 < n ∧ ¬ ∃ occupation, KurzynskiEighteenMode.IsAssignment n occupation",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-35c39288efd23dc2b95fde1fb5e0ad2a4fa51645",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the eighteen modes and nine conservation equations and asks for a particle count above two with no simultaneous assignment.",
+      "credit": "Paweł Kurzyński posed the question in the 2016 preprint, published in 2017. TrureTuring contributors later proved the parity classification that answers it at three.",
+      "motivation": "The fixed Kochen–Specker configuration lets one isolate the effect of particle-number conservation on noncontextual occupations beyond two bosons.",
+      "statement": "In the eighteen-mode Kochen–Specker configuration, label each mode by the two contexts to which it belongs. The set of mode labels is\n\n$$\n\\begin{aligned}\nE=\\{& (1,2),(1,6),(1,7),(1,8),(2,3),(2,8),\\\\\n     & (2,9),(3,4),(3,7),(3,9),(4,5),(4,7),\\\\\n     & (4,8),(5,6),(5,8),(5,9),(6,7),(6,9)\\}.\n\\end{aligned}\n$$\n\nFor each $i$ from $1$ to $9$, the modes in context $i$ form the set $C_i=\\{(a,b)\\in E : a=i \\text{ or } b=i\\}$. Is there a natural number $N>2$ for which no function $v:E\\to\\mathbb{Z}_{\\ge 0}$ satisfies $\\sum_{p\\in C_i}v(p)=N$ for every $i\\in\\{1,\\ldots,9\\}$?",
+      "title": "Kurzyński’s noncontextual occupation question for bosons in eighteen modes"
+    },
+    "zh": {
+      "contribution": "形式命题固定十八个模式和九条情境守恒方程，询问是否存在一个大于二的粒子数，使这些方程没有共同的占据数赋值。",
+      "credit": "Paweł Kurzyński 在 2016 年预印本中提出此问，期刊版发表于 2017 年。TrureTuring 贡献者随后证明奇偶分类，从中取粒子数为三即得到肯定答案。",
+      "motivation": "固定 Kochen–Specker 构型后，可以考察粒子数守恒是否会阻止多于两个玻色子的非情境占据数赋值。",
+      "statement": "在十八模 Kochen–Specker 构型中，用每个模式所属的两个测量情境给它编号。模式的编号集合为\n\n$$\n\\begin{aligned}\nE=\\{& (1,2),(1,6),(1,7),(1,8),(2,3),(2,8),\\\\\n     & (2,9),(3,4),(3,7),(3,9),(4,5),(4,7),\\\\\n     & (4,8),(5,6),(5,8),(5,9),(6,7),(6,9)\\}.\n\\end{aligned}\n$$\n\n对于 $1$ 到 $9$ 的每个 $i$，情境 $i$ 中的模式构成集合 $C_i=\\{(a,b)\\in E : a=i \\text{ 或 } b=i\\}$。是否存在自然数 $N>2$，使得不存在函数 $v:E\\to\\mathbb{Z}_{\\ge 0}$ 对每个 $i\\in\\{1,\\ldots,9\\}$ 都满足 $\\sum_{p\\in C_i}v(p)=N$？",
+      "title": "Kurzyński 的十八模玻色子非情境占据数赋值问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-171900-7613-KurzynskiEighteenModeBosonicAssignment",
+  "review_scope": {
+    "boundary_cases": "Zero occupation is allowed. The target count excludes zero, one and two. The paper treats these counts separately and points to its two-boson assignment in Fig. 2.",
+    "correspondence": {
+      "conclusion": "Some admissible particle count has no common occupation function satisfying the nine context equations.",
+      "correspondence": "A Lean function restricts to E, and a function on E extends by zero to all pairs. Both operations preserve each of the nine sums, preserving existence and its negation.",
+      "definitions": "Figure 1 specifies the eighteen mode labels. Each pair gives the two context indices of its mode, and Eqs. (6)–(14) specify the nine context memberships.",
+      "hypotheses": "Occupations are shared nonnegative integers and the total must be the same natural count in every context. The requested count is strictly greater than two.",
+      "reviewer": "site-review-80NBwzMkuBJQ6hXd42GCXl-bQ6J8zK91-XJsmel1ZWc",
+      "scope": "The target is the assignment obstruction in this fixed bosonic configuration. The paper also asks broader state-independent contextuality questions and gives state-dependent Hardy-type results.",
+      "source_statement": "In arXiv:1609.01250v1, p. 4 after Eq. (27), Kurzyński asks whether the eighteen-mode bosonic occupations fail to admit a noncontextual assignment for some count greater than two."
+    },
+    "dependencies": "The construction and Eq. (1) specify the assignment data, and Eqs. (6)–(14) verify memberships. The fixed upstream parity theorem supplies the later answer.",
+    "domains": "Particle counts and occupations are naturals. Context indices range from one to nine inclusive. The sums use only the eighteen labeled natural-number pairs.",
+    "nonvacuity": "The allowed counts start at three and every tested context has four modes. The two-boson assignment in the source uses the same configuration and conservation model.",
+    "preparer": "site-publication-35c39288efd23dc2b95fde1fb5e0ad2a4fa51645",
+    "reviewer": "site-review-80NBwzMkuBJQ6hXd42GCXl-bQ6J8zK91-XJsmel1ZWc",
+    "source_sha256": "bf6c8db70293746dd96ef407658087054306e4c83a5c747f82821a4994b89226",
+    "target_digest": "d86f5cd023320eea87eb506f77fe1d768889f35e71d3fd29a369f461354088fa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paweł Kurzyński"
+    ],
+    "locator": "arXiv:1609.01250v1. Page 4, “Contextuality of N > 2 bosons,” paragraph after Eq. (27), sentence beginning “It is possible that for some N > 2”. See also the Conclusions across pp. 4–5.",
+    "path": "README.md",
+    "prior_credit": "Kurzyński poses the question on p. 4 and notes that the assignments in Fig. 2 apply to two bosons. The TrureTuring contributors prove that a noncontextual occupation assignment for these modes exists exactly when the natural particle number is even. The N = 3 instance of their declaration EighteenModeBosonicAssignmentParity.result answers Kurzyński’s question.",
+    "revision": "35c39288efd23dc2b95fde1fb5e0ad2a4fa51645",
+    "sha256": "bf6c8db70293746dd96ef407658087054306e4c83a5c747f82821a4994b89226"
+  },
+  "source_digest": "bf6c8db70293746dd96ef407658087054306e4c83a5c747f82821a4994b89226",
+  "sources": {
+    "README.md": {
+      "sha256": "bf6c8db70293746dd96ef407658087054306e4c83a5c747f82821a4994b89226"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The pairs label the modes in Kurzyński's nine measurement contexts. -/\ndef KurzynskiEighteenMode.modes : Finset (ℕ × ℕ) :=\n  {(1, 2), (1, 6), (1, 7), (1, 8), (2, 3), (2, 8), (2, 9), (3, 4), (3, 7),\n    (3, 9), (4, 5), (4, 7), (4, 8), (5, 6), (5, 8), (5, 9), (6, 7), (6, 9)}\n\n/-- Each context has total occupation `n` under the same function `occupation`. -/\ndef KurzynskiEighteenMode.IsAssignment (n : ℕ) (occupation : ℕ × ℕ → ℕ) : Prop :=\n  ∀ i ∈ Finset.Icc 1 9,\n    ∑ p ∈ KurzynskiEighteenMode.modes.filter (fun p => p.1 = i ∨ p.2 = i), occupation p = n\n\ndef wishpool_target_prop : Prop :=\n  ∃ n : ℕ, 2 < n ∧ ¬ ∃ occupation, KurzynskiEighteenMode.IsAssignment n occupation\n",
+    "state": "preparing",
+    "target_digest": "d86f5cd023320eea87eb506f77fe1d768889f35e71d3fd29a369f461354088fa"
+  },
+  "target_id": "proposition"
+}
