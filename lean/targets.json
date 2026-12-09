@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-171900-7613-KurzynskiEighteenModeBosonicAssignment",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In the eighteen-mode Kochen–Specker configuration, label each mode by the two contexts to which it belongs. The set of mode labels is\n\n$$\n\\begin{aligned}\nE=\\{& (1,2),(1,6),(1,7),(1,8),(2,3),(2,8),\\\\\n     & (2,9),(3,4),(3,7),(3,9),(4,5),(4,7),\\\\\n     & (4,8),(5,6),(5,8),(5,9),(6,7),(6,9)\\}.\n\\end{aligned}\n$$\n\nFor each $i$ from $1$ to $9$, the modes in context $i$ form the set $C_i=\\{(a,b)\\in E : a=i \\text{ or } b=i\\}$. Is there a natural number $N>2$ for which no function $v:E\\to\\mathbb{Z}_{\\ge 0}$ satisfies $\\sum_{p\\in C_i}v(p)=N$ for every $i\\in\\{1,\\ldots,9\\}$?",
+          "title": "Kurzyński’s noncontextual occupation question for bosons in eighteen modes",
+          "value": "The question asks whether particle-number conservation alone can force a contradiction for more than two bosons in the fixed eighteen-mode configuration. It isolates the constraints shared by all quantum states in that measurement scenario."
+        },
+        "zh": {
+          "statement": "在十八模 Kochen–Specker 构型中，用每个模式所属的两个测量情境给它编号。模式的编号集合为\n\n$$\n\\begin{aligned}\nE=\\{& (1,2),(1,6),(1,7),(1,8),(2,3),(2,8),\\\\\n     & (2,9),(3,4),(3,7),(3,9),(4,5),(4,7),\\\\\n     & (4,8),(5,6),(5,8),(5,9),(6,7),(6,9)\\}.\n\\end{aligned}\n$$\n\n对于 $1$ 到 $9$ 的每个 $i$，情境 $i$ 中的模式构成集合 $C_i=\\{(a,b)\\in E : a=i \\text{ 或 } b=i\\}$。是否存在自然数 $N>2$，使得不存在函数 $v:E\\to\\mathbb{Z}_{\\ge 0}$ 对每个 $i\\in\\{1,\\ldots,9\\}$ 都满足 $\\sum_{p\\in C_i}v(p)=N$？",
+          "title": "Kurzyński 的十八模玻色子非情境占据数赋值问题",
+          "value": "本题考察在固定的十八模构型中，粒子数守恒本身能否使多于两个玻色子的非情境占据数赋值产生矛盾。这些约束适用于该测量方案中的所有量子态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paweł Kurzyński"
+        ],
+        "locator": "arXiv:1609.01250v1. Page 4, “Contextuality of N > 2 bosons,” paragraph after Eq. (27), sentence beginning “It is possible that for some N > 2”. See also the Conclusions across pp. 4–5.",
+        "path": "README.md",
+        "prior_credit": "Kurzyński poses the question on p. 4 and notes that the assignments in Fig. 2 apply to two bosons. The TrureTuring contributors prove that a noncontextual occupation assignment for these modes exists exactly when the natural particle number is even. The N = 3 instance of their declaration EighteenModeBosonicAssignmentParity.result answers Kurzyński’s question.",
+        "revision": "35c39288efd23dc2b95fde1fb5e0ad2a4fa51645",
+        "sha256": "bf6c8db70293746dd96ef407658087054306e4c83a5c747f82821a4994b89226"
+      },
+      "state": "preparing",
+      "target_digest": "d86f5cd023320eea87eb506f77fe1d768889f35e71d3fd29a369f461354088fa"
+    }
+  }
 }
